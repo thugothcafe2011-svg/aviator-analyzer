@@ -1,0 +1,91 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Aviator Analyzer</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: #fff;
+            text-align: center;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+        }
+        .box {
+            background: #222;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>?? Aviator Analyzer</h1>
+
+    <div class="box">
+        <input type="number" id="multiplier" placeholder="Enter multiplier (e.g. 2.5)">
+        <button onclick="addResult()">Add</button>
+    </div>
+
+    <div class="box">
+        <h2>Results:</h2>
+        <p id="results"></p>
+    </div>
+
+    <div class="box">
+        <h2>Average:</h2>
+        <p id="average">0</p>
+    </div>
+
+    <div class="box">
+        <h2>Signal:</h2>
+        <p id="signal">---</p>
+    </div>
+
+<script>
+let results = [];
+
+function addResult() {
+    let value = parseFloat(document.getElementById("multiplier").value);
+
+    if (!value) return;
+
+    results.push(value);
+    document.getElementById("multiplier").value = "";
+
+    updateDisplay();
+}
+
+function updateDisplay() {
+    document.getElementById("results").innerText = results.join(", ");
+
+    let avg = results.reduce((a, b) => a + b, 0) / results.length;
+    document.getElementById("average").innerText = avg.toFixed(2);
+
+    generateSignal();
+}
+
+function generateSignal() {
+    let last5 = results.slice(-5);
+
+    let lowCount = last5.filter(x => x < 2).length;
+
+    let signal = "TRY SMALL";
+
+    if (lowCount >= 4) {
+        signal = "WAIT ??";
+    } else if (last5.some(x => x > 10)) {
+        signal = "COOL DOWN ??";
+    }
+
+    document.getElementById("signal").innerText = signal;
+}
+</script>
+
+</body>
+</html>
